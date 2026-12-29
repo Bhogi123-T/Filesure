@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Story — FileSure</title>
+  <meta name="description" content="Turn raw MCA company filings JSON into a clear visual company story with revenue trends, year-by-year timeline, and automated data-quality checks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="6" height="6" rx="1.4" fill="#ffffff" />
+              <rect x="9.5" y="2" width="5" height="6" rx="1.4" fill="rgba(255,255,255,0.68)" />
+              <rect x="16" y="2" width="6" height="6" rx="1.4" fill="#ffffff" />
+              <rect x="2" y="9.5" width="6" height="5" rx="1.4" fill="rgba(255,255,255,0.68)" />
+              <rect x="9.5" y="9.5" width="12.5" height="5" rx="1.4" fill="#ffffff" />
+              <rect x="2" y="16" width="12.5" height="6" rx="1.4" fill="rgba(255,255,255,0.8)" />
+              <rect x="16" y="16" width="6" height="6" rx="1.4" fill="#ffffff" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">FileSure</span>
+            <span class="brand-sub">Company Story</span>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-group-label">MAIN MENU</div>
+      <nav class="sidebar-nav">
+        <a href="#section-overview" class="side-link is-active" data-section="section-overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#section-financials" class="side-link" data-section="section-financials">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>Revenue &amp; Profit</span>
+        </a>
+        <a href="#section-timeline" class="side-link" data-section="section-timeline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>Year by Year</span>
+        </a>
+        <a href="#section-issues" class="side-link" data-section="section-issues">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Data Issues</span>
+          <span id="nav-issues-count" class="side-count">0</span>
+        </a>
+        <a href="#section-raw" class="side-link" data-section="section-raw">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Raw Filings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-group-label">EDGE-CASE TESTS</div>
+      <div class="sidebar-utils">
+        <button id="btn-test-empty" class="side-util-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Empty input</span>
+        </button>
+        <button id="btn-test-invalid" class="side-util-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span>Wrong / malformed</span>
+        </button>
+        <button id="btn-test-long" class="side-util-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>1,500+ filings</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="privacy-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>100% private in browser</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main Right Column -->
+    <div class="main-column">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Search filings, years, or issues…" aria-label="Search filings, years, or issues" />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-print" class="icon-btn hide-mobile" type="button" title="Print or save PDF" aria-label="Print report">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+          <button id="btn-top-export" class="icon-btn hide-mobile" type="button" title="Download Audit JSON" aria-label="Download Audit JSON">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button id="btn-open-loader" class="btn btn-primary" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Load JSON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main id="main-content" class="dashboard-main">
+        <!-- Data Source Strip -->
+        <div id="source-banner" class="source-strip" role="status" aria-live="polite" hidden></div>
+
+        <!-- Loading State -->
+        <section id="state-loading" class="state-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <h1 class="state-title">Reading company filings…</h1>
+          <p class="state-subtitle">Checking fiscal years, normalizing units, and scanning for hidden data issues.</p>
+        </section>
+
+        <!-- Empty / Error State -->
+        <section id="state-message" class="state-card" hidden></section>
+
+        <!-- Loaded Dashboard -->
+        <div id="story-view" class="dashboard-stack" hidden>
+
+          <!-- 1. OVERVIEW BENTO (Reference Dashboard Layout) -->
+          <section id="section-overview" class="section-block">
+            <div class="overview-heading-row">
+              <div>
+                <h1 id="company-title" class="page-title">Overview</h1>
+                <div id="company-meta-row" class="page-meta"></div>
+              </div>
+              <div class="heading-controls">
+                <div class="segmented" role="group" aria-label="Display unit">
+                  <button class="seg-btn is-active" data-unit="auto" type="button">Auto</button>
+                  <button class="seg-btn" data-unit="crore" type="button">₹ Cr</button>
+                  <button class="seg-btn" data-unit="lakh" type="button">₹ L</button>
+                  <button class="seg-btn" data-unit="raw" type="button">Exact ₹</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 KPI Bento Cards (1 vibrant purple + 3 white with sparklines) -->
+            <div id="bento-kpis" class="bento-kpi-grid"></div>
+
+            <!-- Row 2: Area Revenue Over Time + Pastel Alerts Panel -->
+            <div class="bento-mid-grid">
+              <article class="bento-card bento-area-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h2 class="bento-card-title">Revenue Over Time</h2>
+                    <div id="area-summary-metrics" class="area-metrics-row"></div>
+                  </div>
+                  <div id="unit-fix-inline"></div>
+                </div>
+                <div id="chart-area-overview" class="chart-wrap"></div>
+              </article>
+
+              <article class="bento-card bento-alerts-card">
+                <div class="bento-card-head">
+                  <div class="alerts-head-title">
+                    <h2 class="bento-card-title">Data Alerts</h2>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                  <a href="#section-issues" class="bento-more-link">See all</a>
+                </div>
+                <div id="bento-alerts-list" class="bento-alerts-list"></div>
+              </article>
+            </div>
+
+            <!-- Row 3: 3-Column Bento (Horizontal Bars + Concentric Semi-Arc + Trust Gauge) -->
+            <div class="bento-bot-grid">
+              <article class="bento-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h2 class="bento-card-title">Top Revenue Years</h2>
+                    <p class="bento-card-sub">Strongest annual revenue periods</p>
+                  </div>
+                </div>
+                <div id="chart-top-years" class="mini-widget-wrap"></div>
+              </article>
+
+              <article class="bento-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h2 class="bento-card-title">Recent Net Margins</h2>
+                    <p class="bento-card-sub">Profit earned per ₹100 revenue</p>
+                  </div>
+                </div>
+                <div id="chart-margin-arcs" class="mini-widget-wrap"></div>
+              </article>
+
+              <article class="bento-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h2 class="bento-card-title">Data Trust Score</h2>
+                    <p class="bento-card-sub">Health of the raw filings file</p>
+                  </div>
+                </div>
+                <div id="chart-trust-gauge" class="mini-widget-wrap"></div>
+              </article>
+            </div>
+
+            <!-- Plain-English Story Card -->
+            <div id="story-overview" class="story-wrap"></div>
+          </section>
+
+          <!-- 2. DETAILED REVENUE & PROFIT -->
+          <section id="section-financials" class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Revenue &amp; profit breakdown</h2>
+                <p class="section-subtitle">Annual bars show losses below zero and missing Accounts as open gaps — never guessed as ₹0.</p>
+              </div>
+              <button id="btn-export-summary-csv" class="btn btn-sm btn-secondary" type="button">Export CSV</button>
+            </div>
+
+            <div class="charts-grid">
+              <article class="bento-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h3 class="bento-card-title">Annual revenue vs. net profit</h3>
+                    <p class="bento-card-sub" id="rev-chart-caption">Hover or tap any year for exact numbers and notes.</p>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="swatch swatch-rev"></i>Revenue</span>
+                    <span class="legend-item"><i class="swatch swatch-prof"></i>Profit</span>
+                    <span class="legend-item"><i class="swatch swatch-loss"></i>Loss</span>
+                    <span class="legend-item"><i class="swatch swatch-assumed"></i>Assumed</span>
+                  </div>
+                </div>
+                <div id="chart-rev-profit" class="chart-wrap"></div>
+              </article>
+
+              <article class="bento-card">
+                <div class="bento-card-head">
+                  <div>
+                    <h3 class="bento-card-title">Net profit margin trend (%)</h3>
+                    <p class="bento-card-sub">Breaks cleanly across years with missing Accounts.</p>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="swatch swatch-line"></i>Margin %</span>
+                  </div>
+                </div>
+                <div id="chart-margin" class="chart-wrap"></div>
+              </article>
+            </div>
+
+            <div class="bento-card table-card">
+              <div class="bento-card-head">
+                <div>
+                  <h3 class="bento-card-title">Year-wise financial summary</h3>
+                  <p class="bento-card-sub">Click any row to jump to that year’s story card.</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table" id="financial-table"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. YEAR-BY-YEAR TIMELINE -->
+          <section id="section-timeline" class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">What happened, year by year</h2>
+                <p class="section-subtitle">Milestones, filings, gaps, revisions, and alerts in chronological order.</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Timeline order">
+                <button class="seg-btn is-active" data-order="desc" type="button">Newest first</button>
+                <button class="seg-btn" data-order="asc" type="button">Oldest first</button>
+              </div>
+            </div>
+            <div id="timeline-list" class="timeline-list"></div>
+          </section>
+
+          <!-- 4. DATA QUALITY AUDIT -->
+          <section id="section-issues" class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Problems hidden in the data</h2>
+                <p class="section-subtitle">Every anomaly detected, why it matters, and exactly how we handled it.</p>
+              </div>
+              <button id="btn-export-audit" class="btn btn-sm btn-secondary" type="button">Download Audit JSON</button>
+            </div>
+
+            <div id="issues-summary" class="issues-summary-grid"></div>
+
+            <div class="toolbar">
+              <div class="filter-pills" role="group" aria-label="Filter issues by severity">
+                <button class="pill-btn is-active" data-severity="all" type="button">All</button>
+                <button class="pill-btn" data-severity="critical" type="button">Critical</button>
+                <button class="pill-btn" data-severity="warning" type="button">Warning</button>
+                <button class="pill-btn" data-severity="info" type="button">Info</button>
+              </div>
+              <div class="search-wrap">
+                <input id="issues-search" class="input" type="search" placeholder="Search issues, years, or fields…" aria-label="Search data issues" />
+              </div>
+            </div>
+
+            <div id="issues-list" class="issues-list"></div>
+          </section>
+
+          <!-- 5. RAW FILINGS EXPLORER -->
+          <section id="section-raw" class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Filings explorer</h2>
+                <p class="section-subtitle">Click any row to trace input → normalized values → handling decision + raw JSON.</p>
+              </div>
+              <button id="btn-export-raw-csv" class="btn btn-sm btn-secondary" type="button">Export Cleaned CSV</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap flex-1">
+                <input id="raw-search" class="input" type="search" placeholder="Search form, FY, SRN, remarks, or status…" aria-label="Search raw filings" />
+              </div>
+              <select id="raw-status-filter" class="select" aria-label="Filter by handling status">
+                <option value="all">All records</option>
+                <option value="canonical">Used in charts</option>
+                <option value="flagged">Has issues</option>
+                <option value="superseded">Superseded / revised</option>
+                <option value="duplicate">Duplicates removed</option>
+                <option value="quarantined">Quarantined / invalid</option>
+              </select>
+              <select id="raw-year-filter" class="select" aria-label="Filter by fiscal year">
+                <option value="all">All years</option>
+              </select>
+            </div>
+
+            <div class="bento-card table-card">
+              <div class="table-scroll">
+                <table class="data-table" id="raw-table"></table>
+              </div>
+              <div id="raw-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span><strong>FileSure · Company Story</strong> — Processed locally in your browser.</span>
+        <button id="btn-footer-loader" class="link-btn" type="button">Load another JSON</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Load JSON Modal -->
+  <div id="loader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loader-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="loader-title" class="modal-title">Load filings JSON</h2>
+          <p class="modal-subtitle">Drop FileSure’s <code>filings.json</code>, paste raw JSON, or test an edge case.</p>
+        </div>
+        <button id="btn-close-loader" class="icon-btn" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept=".json,application/json" hidden />
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="drop-title">Click to upload or drag &amp; drop a <code>.json</code> file</span>
+          <span class="drop-hint">Parsed locally in your browser.</span>
+        </label>
+
+        <div class="field-group">
+          <label class="field-label" for="json-url-input">Fetch from URL</label>
+          <div class="inline-row">
+            <input id="json-url-input" class="input flex-1" type="url" value="https://careers.filesure.in/public/data/filings.json" placeholder="https://…" />
+            <button id="btn-fetch-url" class="btn btn-secondary" type="button">Fetch</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="json-paste-input">Or paste JSON directly</label>
+          <textarea id="json-paste-input" class="textarea" rows="6" placeholder='{"company": "...", "filings": [...]}'></textarea>
+          <div class="inline-row justify-end">
+            <button id="btn-parse-paste" class="btn btn-primary" type="button">Analyze pasted JSON</button>
+          </div>
+        </div>
+
+        <div id="loader-error" class="inline-alert inline-alert-error" role="alert" hidden></div>
+
+        <div class="sample-strip">
+          <span class="sample-label">Quick test datasets:</span>
+          <div class="sample-buttons">
+            <button id="btn-load-sample" class="btn btn-sm btn-secondary" type="button">Tarangini (official JSON)</button>
+            <button id="btn-load-empty" class="btn btn-sm btn-ghost" type="button">Empty input</button>
+            <button id="btn-load-invalid" class="btn btn-sm btn-ghost" type="button">Wrong / malformed</button>
+            <button id="btn-load-long" class="btn btn-sm btn-ghost" type="button">Very long (1,500+ rows)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="js/data-default.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/quality.js"></script>
+  <script src="js/narrative.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
